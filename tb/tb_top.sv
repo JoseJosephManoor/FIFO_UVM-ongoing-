@@ -5,15 +5,15 @@ import fifo_pkg::*;
 bit rclk;
 //write clock
 bit wclk;
-always #5 wclk=~wclk;
-always #5 rclk=~rclk;
+always #5 wclk=~wclk; 
+always #7 rclk=~rclk; 
 //interface instatiation
 //reset interface
 rst_if reset_if;
 //read interface
-rd_if read_if(.rclk(rclk),.reset(reset_if.reset));
+rd_if #(.DATA_WIDTH(8)) read_if(.rclk(rclk),.reset(reset_if.reset));
 //write interface
-wr_if write_if(.wclk(wclk),.reset(reset_if.reset));
+wr_if #(.DATA_WIDTH(8)) write_if(.wclk(wclk),.reset(reset_if.reset));
 //Fifo instantitation
 fifo UUT(.reset(reset_if.reset),
 .wclk(wclk),
@@ -34,3 +34,4 @@ begin
    run_test();
 end
 endmodule
+
