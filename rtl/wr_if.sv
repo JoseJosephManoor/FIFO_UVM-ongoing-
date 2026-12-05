@@ -1,23 +1,24 @@
 //interface for write agent
-interface wr_if;
-//Signal list
-input logic wclk;
-input logic reset;
+interface wr_if#(parameter DATA_WIDTH=8)(
+input logic wclk,
+input logic reset);
+//signal list
 logic overflow;
-logic[7:0] wr_data;
+logic[DATA_WIDTH-1:0] wr_data;
 logic wr_en;
 //clocking block for driver
-clocking drv(@posedge wclk)
-   input #1 output #1;
+clocking drv_cb @(posedge wclk);
+   default input #1step output #1;
+   input reset;
    output wr_data;
    output wr_en;
 endclocking
 //clocking block for monitor
-clocking mon(@posedge wclk)
-   input #1 output #1;
+clocking mon_cb @(posedge wclk);
+   default input #1step output #1;
    input reset, overflow, wr_data, wr_en;
 endclocking
 //modports for driver and monitor
-modport DRV(clocking drv);
-modport MON(clocking mon);
+modport DRV(clocking drv_cb);
+modport MON(clocking mon_cb,input reset);
 endinterface
