@@ -9,7 +9,7 @@ always #5 wclk=~wclk;
 always #7 rclk=~rclk; 
 //interface instatiation
 //reset interface
-rst_if reset_if;
+rst_if reset_if();
 //read interface
 rd_if #(.DATA_WIDTH(8)) read_if(.rclk(rclk),.reset(reset_if.reset));
 //write interface
