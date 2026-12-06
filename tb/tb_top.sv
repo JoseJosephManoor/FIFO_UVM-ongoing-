@@ -1,5 +1,6 @@
 module tb_top;
 import fifo_pkg::*;
+import uvm_pkg::*;
 //CLOCK GENERATION
 //read clock
 bit rclk;
@@ -27,11 +28,13 @@ fifo UUT(.reset(reset_if.reset),
 initial 
 begin
    //setting interfaces using uvm_config_db
-   uvm_config_db#(virtual rst_if)::set(null,"*","rst_if",reset_if);
-   uvm_config_db#(virtual wr_if)::set(null,"*","wr_if",write_if);
-   uvm_config_db#(virtual rd_if)::set(null,"*","rd_if",read_if);
+   uvm_config_db #(virtual rst_if)::set(null,"*","rst_if",reset_if);
+   uvm_config_db #(virtual wr_if)::set(null,"*","wr_if",write_if);
+   uvm_config_db #(virtual rd_if)::set(null,"*","rd_if",read_if);
    //run test
-   run_test();
+   run_test("rst_agt_test");
 end
 endmodule
+
+
 
