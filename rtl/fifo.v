@@ -7,6 +7,8 @@ input rclk, //read clock
 input rd_en, //read enable
 input wr_en, //write enable
 input [`DATA_WIDTH-1:0] wr_data, //write data
+output reg full,//the fifo is full
+output reg empty,//the fifo is empty
 output reg overflow, //write is attempted when the fifo is already full, it becomes high.
 output reg underflow, //read is attempted when the fifo is already empty, it becomes high.
 output reg [`DATA_WIDTH-1:0] rd_data //read data
@@ -17,9 +19,6 @@ reg [`DATA_WIDTH-1:0] mem [`MEM_DEPTH-1:0];// memory
 //Address pointers
 reg[PTR_WIDTH:0] wr_ptr; //write pointer
 reg[PTR_WIDTH:0] rd_ptr; //read pointer
-//status registes
-reg full;
-reg empty;
 //status combinational logic
 always @(*)
 begin
@@ -68,4 +67,6 @@ begin
       end
    end
 end
+
 endmodule
+
