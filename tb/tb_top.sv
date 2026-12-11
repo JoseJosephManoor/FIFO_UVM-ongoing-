@@ -24,17 +24,19 @@ fifo UUT(.reset(reset_if.reset),
 .wr_data(write_if.wr_data),
 .overflow(write_if.overflow),
 .underflow(read_if.underflow),
-.rd_data(read_if.rd_data));
+.rd_data(read_if.rd_data),
+.full(write_if.full),
+.empty(read_if.empty)
+);
 initial 
 begin
    //setting interfaces using uvm_config_db
    uvm_config_db #(virtual rst_if)::set(null,"*","rst_if",reset_if);
    uvm_config_db #(virtual wr_if)::set(null,"*","wr_if",write_if);
-   uvm_config_db #(virtual rd_if)::set(null,"*","rd_if",read_if);
+   uvm_config_db #(virtual rd_if)::set(null,"*","rd_if",read_if); 
    //run test
-   run_test("rst_agt_test");
+  // run_test("rst_agt_test");
+     run_test("base_test");
 end
 endmodule
-
-
 
