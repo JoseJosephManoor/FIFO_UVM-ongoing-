@@ -14,6 +14,3 @@ class rst_xtn extends uvm_sequence_item;
 endclass
    
    
-
-   
-   
